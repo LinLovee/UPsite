@@ -748,7 +748,7 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
         var rect=host.getBoundingClientRect();
         var nw=Math.max(1,Math.round(rect.width));
         var nh=Math.max(1,Math.round(rect.height));
-        var ndpr=Math.min(window.devicePixelRatio||1,2.5);
+        var ndpr=0.8; // снежинки мягкие — буфер 0,8× от CSS-пикселей, меньше нагрузка на GPU
         var pw=Math.round(nw*ndpr), ph=Math.round(nh*ndpr);
         if(cv.width===pw&&cv.height===ph&&nw===W&&nh===H&&ndpr===DPR)return;
         W=nw;H=nh;DPR=ndpr;
@@ -761,6 +761,7 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
       function tick(now){
         raf=0;
         if(reduce.matches||!onScreen||document.hidden)return;
+        if(last&&now-last<30){raf=requestAnimationFrame(tick);return;}   // ~30 fps
         var dt=last?Math.min(.05,(now-last)/1000):.016;
         last=now;
         draw(dt,now);
