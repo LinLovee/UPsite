@@ -45,9 +45,11 @@ h2{font-family:var(--script);font-weight:400;font-size:clamp(32px,5.5vw,48px);co
 .hero p.sub{font-size:20px;max-width:480px;margin-bottom:28px}
 .hero .note{font-size:15px;margin-top:14px;color:#ffe3e5}
 .treebox{text-align:center;min-width:0;padding:8px 0 0}
-svg.tree{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
-.toy{cursor:pointer;touch-action:manipulation;stroke:var(--deep);stroke-width:2.5}
-.toy:hover,.toy:focus,.toy.on{stroke:#fff;stroke-width:5;outline:none}
+svg.tree{width:100%;max-width:372px;height:auto;display:block;margin:0 auto;overflow:visible}
+.toy{cursor:pointer;touch-action:manipulation;outline:none}
+.toy .ball{transition:transform .18s ease,filter .18s ease;transform-box:fill-box;transform-origin:center}
+.toy:hover .ball,.toy:focus-visible .ball,.toy.on .ball{transform:scale(1.12);filter:drop-shadow(0 0 9px rgba(255,255,255,.95))}
+.toy:hover .halo,.toy:focus-visible .halo,.toy.on .halo{stroke-opacity:.9}
 .hint{font-size:15px;color:#ffe3e5;margin-top:6px}
 #wish{background:#fff;color:var(--deep);border:3px solid var(--deep);border-radius:20px;padding:14px 18px;min-height:96px;height:96px;box-sizing:border-box;font:700 20px/1.35 var(--text);margin:14px auto 0;max-width:420px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 0 var(--deep)}
 .drift{display:block;width:100%;height:36px;position:absolute;left:0;bottom:-1px;z-index:2}
@@ -73,17 +75,11 @@ svg.tree{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
 .card p{color:var(--muted);font-size:14px}
 .where{font-size:13px}
 .row{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.site{font-size:14px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:2px}
-.site:hover{color:var(--red2)}
 
 /* заявка */
 .formsec{position:relative;background:var(--green);color:#fff;overflow:hidden}
-.formsec::before,.formsec::after{content:"";position:absolute;left:0;right:0;top:0;pointer-events:none;background-repeat:repeat;will-change:transform}
-.formsec::before{height:calc(100% + 790px);background-image:radial-gradient(rgba(255,255,255,.55) 1.6px,transparent 2.2px);background-size:73px 79px;animation:snow-a 14s linear infinite}
-.formsec::after{height:calc(100% + 816px);background-image:radial-gradient(rgba(255,255,255,.35) 1.1px,transparent 1.8px);background-position:25px 38px;background-size:47px 51px;animation:snow-b 9s linear infinite}
 .formsec>.wrap{position:relative;z-index:1}
-@keyframes snow-a{to{transform:translate3d(0,-790px,0)}}
-@keyframes snow-b{to{transform:translate3d(0,-816px,0)}}
+.form-snow{position:absolute;top:0;left:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 .formsec h2{color:var(--gold)}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:48px;align-items:start}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:430px}
@@ -99,13 +95,11 @@ input.bad,select.bad{border-color:var(--red);background:#fff3f4}
 #result{margin-top:22px;padding:20px;border:3px solid var(--deep);border-radius:20px;background:var(--gold);color:#2b2000;box-shadow:0 6px 0 var(--deep)}
 #result p{margin-top:14px}
 
-footer{background:var(--deep);color:#b9d8c7;padding:36px 20px;font-size:15px;margin-top:40px}
+footer{background:var(--deep);color:#b9d8c7;padding:36px 20px;font-size:15px;margin-top:0}
 footer .wrap{padding:0}
 footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bottom:6px}
 
-@media (prefers-reduced-motion:reduce){
-  .formsec::before,.formsec::after{animation:none;will-change:auto}
-}
+
 @media (max-width:900px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .heroin{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:24px}
@@ -142,22 +136,380 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
         <p class="note">Регистрация не нужна, заявка занимает минуту.</p>
       </div>
       <div class="treebox" id="tree">
-        <svg class="tree" viewBox="0 0 320 370" role="img" aria-label="Новогодняя ёлка с игрушками">
-          <ellipse cx="160" cy="350" rx="140" ry="14" fill="#fff"/>
-          <rect x="141" y="294" width="38" height="54" rx="3" fill="#6b4220"/>
-          <polygon points="160,44 70,152 250,152" fill="#2fa060"/>
-          <polygon points="160,104 46,230 274,230" fill="#1f8a4f"/>
-          <polygon points="160,172 22,306 298,306" fill="#146c3c"/>
-          <path d="M78 150H242M54 228H266M30 304H290" stroke="#fff" stroke-width="8" stroke-dasharray="16 9" stroke-linecap="round"/>
-          <path d="M96 126Q160 148 224 126M70 206Q160 230 250 206M44 282Q160 310 276 282" fill="none" stroke="#ffc72c" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
-          <polygon points="160,2 169,28 197,28 175,45 183,72 160,56 137,72 145,45 123,28 151,28" fill="#ffc72c" stroke="#b88a00" stroke-width="2"/>
-          <circle class="toy" data-i="0" cx="160" cy="106" r="15" fill="#e63946" tabindex="0" role="button" aria-label="Красная игрушка"/>
-          <circle class="toy" data-i="1" cx="106" cy="182" r="16" fill="#ffc72c" tabindex="0" role="button" aria-label="Золотая игрушка"/>
-          <circle class="toy" data-i="2" cx="214" cy="184" r="16" fill="#3a86ff" tabindex="0" role="button" aria-label="Синяя игрушка"/>
-          <circle class="toy" data-i="3" cx="76" cy="262" r="17" fill="#9d4edd" tabindex="0" role="button" aria-label="Фиолетовая игрушка"/>
-          <circle class="toy" data-i="4" cx="160" cy="244" r="17" fill="#ffffff" tabindex="0" role="button" aria-label="Белая игрушка"/>
-          <circle class="toy" data-i="5" cx="246" cy="266" r="17" fill="#e63946" tabindex="0" role="button" aria-label="Красная игрушка внизу"/>
-        </svg>
+        <svg class="tree" viewBox="0 0 380 500" role="img" aria-label="Новогодняя ёлка с игрушками">
+<defs>
+<linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#33200e"/><stop offset="0.45" stop-color="#7a4b23"/><stop offset="1" stop-color="#25150a"/>
+</linearGradient>
+<radialGradient id="bRed" cx="0.34" cy="0.28" r="0.82">
+  <stop offset="0" stop-color="#ff9a8f"/><stop offset="0.42" stop-color="#e02130"/><stop offset="1" stop-color="#78040c"/>
+</radialGradient>
+<radialGradient id="bGold" cx="0.34" cy="0.28" r="0.82">
+  <stop offset="0" stop-color="#fff3c4"/><stop offset="0.45" stop-color="#f0b429"/><stop offset="1" stop-color="#8a5a00"/>
+</radialGradient>
+<radialGradient id="bBlue" cx="0.34" cy="0.28" r="0.82">
+  <stop offset="0" stop-color="#d6ecff"/><stop offset="0.45" stop-color="#2d7fe0"/><stop offset="1" stop-color="#0a2f63"/>
+</radialGradient>
+<radialGradient id="bPurple" cx="0.34" cy="0.28" r="0.82">
+  <stop offset="0" stop-color="#efd9ff"/><stop offset="0.45" stop-color="#8b3fd4"/><stop offset="1" stop-color="#34105e"/>
+</radialGradient>
+<radialGradient id="bSilver" cx="0.34" cy="0.28" r="0.82">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dfe8ee"/><stop offset="1" stop-color="#8b98a3"/>
+</radialGradient>
+<radialGradient id="bGreen" cx="0.34" cy="0.28" r="0.82">
+  <stop offset="0" stop-color="#d8ffe9"/><stop offset="0.45" stop-color="#1f9d63"/><stop offset="1" stop-color="#05402a"/>
+</radialGradient>
+<radialGradient id="haloGrad" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="massGrad" x1="0.2" y1="0" x2="0.78" y2="1">
+  <stop offset="0" stop-color="#14603f"/><stop offset="0.6" stop-color="#0d4a30"/><stop offset="1" stop-color="#083723"/>
+</linearGradient>
+<radialGradient id="starGrad" cx="0.5" cy="0.3" r="0.8">
+  <stop offset="0" stop-color="#fff8d6"/><stop offset="0.55" stop-color="#ffd23f"/><stop offset="1" stop-color="#d99b00"/>
+</radialGradient>
+<filter id="softGlow" x="-70%" y="-70%" width="240%" height="240%">
+  <feGaussianBlur stdDeviation="6" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="bulbGlow" x="-200%" y="-200%" width="500%" height="500%">
+  <feGaussianBlur stdDeviation="2.4" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="ballShadow" x="-60%" y="-60%" width="220%" height="220%">
+  <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#04180d" flood-opacity="0.5"/>
+</filter>
+<g id="bough">
+<path d="M0 0 Q46 6 100 34" fill="none" stroke="#0b3a24" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M28.3 5.6 L55.1 -8.8" stroke="#0c4429" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M28.3 5.6 L44.5 31.3" stroke="#0c4429" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M53.0 13.3 L78.3 2.5" stroke="#0c4429" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M53.0 13.3 L65.5 37.7" stroke="#0c4429" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M76.6 22.7 L100.0 14.7" stroke="#0c4429" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M76.6 22.7 L86.3 45.5" stroke="#0c4429" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+<path d="M5.5 0.8 L12.4 -10.7 M10.1 1.6 L18.5 -11.6 M14.6 2.4 L24.7 -12.1 M19.2 3.4 L27.6 -7.6 M23.9 4.5 L33.9 -7.9 M28.5 5.6 L36.7 -3.4 M33.2 6.9 L43.0 -3.4 M38.0 8.3 L49.5 -3.0 M42.8 9.8 L52.1 1.4 M47.6 11.4 L58.6 2.0 M52.4 13.0 L61.2 6.3 M57.3 14.8 L67.7 7.3 M62.3 16.7 L74.3 8.5 M67.2 18.7 L76.9 12.8 M72.2 20.8 L83.5 14.3 M77.3 23.0 L86.1 18.5 M82.4 25.3 L92.7 20.3 M87.5 27.8 L99.3 22.3 M92.6 30.3 L102.0 26.5 M97.8 32.9 L108.6 28.8" stroke="#1e7a4b" stroke-width="1.70" stroke-linecap="round" opacity="0.95" fill="none"/>
+<path d="M5.5 0.8 L8.1 15.6 M10.1 1.6 L13.0 18.5 M14.6 2.4 L17.8 21.5 M19.2 3.4 L21.7 18.6 M23.9 4.5 L26.6 21.7 M28.5 5.6 L30.7 19.2 M33.2 6.9 L35.7 22.5 M38.0 8.3 L40.7 25.7 M42.8 9.8 L44.9 23.7 M47.6 11.4 L50.0 27.1 M52.4 13.0 L54.3 25.4 M57.3 14.8 L59.5 29.0 M62.3 16.7 L64.8 32.5 M67.2 18.7 L69.2 31.3 M72.2 20.8 L74.5 35.0 M77.3 23.0 L79.1 34.2 M82.4 25.3 L84.5 38.0 M87.5 27.8 L89.9 41.8 M92.6 30.3 L94.6 41.5 M97.8 32.9 L100.1 45.5" stroke="#0d5533" stroke-width="1.70" stroke-linecap="round" opacity="0.95" fill="none"/>
+<path d="M32.3 3.4 L33.9 -7.9 M32.3 3.4 L43.4 9.9 M35.2 1.9 L37.0 -9.0 M35.2 1.9 L46.0 7.8 M38.0 0.4 L40.2 -10.0 M38.0 0.4 L48.6 5.7 M40.9 -1.2 L43.3 -11.0 M40.9 -1.2 L51.2 3.7 M43.7 -2.7 L46.4 -12.0 M43.7 -2.7 L53.7 1.7 M46.6 -4.2 L49.4 -13.0 M46.6 -4.2 L56.3 -0.3 M49.4 -5.7 L52.5 -14.0 M49.4 -5.7 L58.8 -2.2 M52.3 -7.3 L55.4 -15.0 M52.3 -7.3 L61.3 -4.2 M55.1 -8.8 L58.4 -16.1 M55.1 -8.8 L63.8 -6.1 M30.8 9.4 L43.1 11.0 M30.8 9.4 L26.0 21.8 M32.5 12.2 L44.4 14.1 M32.5 12.2 L28.3 24.2 M34.2 14.9 L45.6 17.2 M34.2 14.9 L30.5 26.7 M35.9 17.6 L46.8 20.2 M35.9 17.6 L32.7 29.1 M37.6 20.4 L48.1 23.2 M37.6 20.4 L34.9 31.5 M39.4 23.1 L49.3 26.2 M39.4 23.1 L37.0 33.9 M41.1 25.9 L50.5 29.1 M41.1 25.9 L39.2 36.3 M42.8 28.6 L51.7 32.0 M42.8 28.6 L41.3 38.6 M44.5 31.3 L52.9 34.9 M44.5 31.3 L43.3 40.9 M56.8 11.6 L59.4 0.5 M56.8 11.6 L67.3 19.0 M59.5 10.5 L62.4 -0.2 M59.5 10.5 L69.8 17.3 M62.2 9.4 L65.3 -0.8 M62.2 9.4 L72.3 15.7 M64.9 8.2 L68.2 -1.4 M64.9 8.2 L74.8 14.0 M67.5 7.1 L71.1 -2.0 M67.5 7.1 L77.2 12.4 M70.2 5.9 L73.9 -2.6 M70.2 5.9 L79.6 10.7 M72.9 4.8 L76.7 -3.2 M72.9 4.8 L82.0 9.1 M75.6 3.7 L79.5 -3.8 M75.6 3.7 L84.4 7.6 M78.3 2.5 L82.3 -4.4 M78.3 2.5 L86.7 6.0 M54.9 16.9 L67.1 19.6 M54.9 16.9 L49.2 28.8 M56.2 19.5 L68.0 22.5 M56.2 19.5 L51.0 31.2 M57.6 22.1 L68.8 25.4 M57.6 22.1 L52.9 33.5 M58.9 24.7 L69.6 28.2 M58.9 24.7 L54.7 35.8 M60.2 27.3 L70.4 31.0 M60.2 27.3 L56.5 38.1 M61.5 29.9 L71.2 33.8 M61.5 29.9 L58.3 40.4 M62.9 32.5 L72.0 36.6 M62.9 32.5 L60.1 42.7 M64.2 35.1 L72.8 39.3 M64.2 35.1 L61.8 44.9 M65.5 37.7 L73.6 42.0 M65.5 37.7 L63.5 47.2 M80.1 21.5 L83.6 10.6 M80.1 21.5 L90.2 29.7 M82.6 20.7 L86.3 10.3 M82.6 20.7 L92.5 28.3 M85.1 19.8 L89.0 10.0 M85.1 19.8 L94.8 26.9 M87.6 19.0 L91.7 9.7 M87.6 19.0 L97.1 25.5 M90.1 18.1 L94.3 9.3 M90.1 18.1 L99.4 24.1 M92.6 17.3 L96.9 9.0 M92.6 17.3 L101.6 22.7 M95.0 16.4 L99.5 8.7 M95.0 16.4 L103.8 21.4 M97.5 15.6 L102.0 8.4 M97.5 15.6 L106.0 20.1 M100.0 14.7 L104.5 8.1 M100.0 14.7 L108.2 18.8 M78.1 26.2 L90.2 29.7 M78.1 26.2 L71.6 37.6 M79.1 28.6 L90.7 32.4 M79.1 28.6 L73.1 39.8 M80.1 31.0 L91.2 35.1 M80.1 31.0 L74.7 42.0 M81.1 33.4 L91.6 37.7 M81.1 33.4 L76.3 44.2 M82.2 35.8 L92.1 40.3 M82.2 35.8 L77.8 46.4 M83.2 38.3 L92.6 42.9 M83.2 38.3 L79.3 48.5 M84.2 40.7 L93.1 45.4 M84.2 40.7 L80.8 50.6 M85.2 43.1 L93.6 47.9 M85.2 43.1 L82.2 52.7 M86.3 45.5 L94.1 50.4 M86.3 45.5 L83.7 54.8" stroke="#196b42" stroke-width="1.45" stroke-linecap="round" opacity="0.92" fill="none"/>
+<path d="M100.0 34.0 L110.0 27.3 M100.0 34.0 L111.6 30.1 M100.0 34.0 L112.4 33.3 M100.0 34.0 L112.4 36.5 M100.0 34.0 L111.6 39.7 M100.0 34.0 L110.0 42.5" stroke="#17693f" stroke-width="1.50" stroke-linecap="round" opacity="0.95" fill="none"/>
+</g></defs>
+<ellipse cx="190" cy="472" rx="128" ry="14" fill="#ffffff" opacity="0.13"/>
+<ellipse cx="190" cy="472" rx="88" ry="9" fill="#ffffff" opacity="0.10"/>
+<path d="M177 398 h26 v56 q0 9 -9 9 h-8 q-9 0 -9 -9 z" fill="url(#trunkGrad)"/>
+<path d="M182 401 v58" stroke="#241408" stroke-opacity="0.5" stroke-width="1.3"/>
+<path d="M189 401 v58" stroke="#241408" stroke-opacity="0.5" stroke-width="1.3"/>
+<path d="M196 401 v58" stroke="#241408" stroke-opacity="0.5" stroke-width="1.3"/>
+<path d="M190 52 L178.0 91.0 L172.7 116.0 L167.4 141.0 L162.2 166.0 L156.9 191.0 L151.6 216.0 L146.3 241.0 L141.0 266.0 L135.8 291.0 L130.5 316.0 L125.2 341.0 L119.9 366.0 L190 408 L260.1 366.0 L254.8 341.0 L249.5 316.0 L244.2 291.0 L239.0 266.0 L233.7 241.0 L228.4 216.0 L223.1 191.0 L217.8 166.0 L212.6 141.0 L207.3 116.0 L202.0 91.0 Z" fill="url(#massGrad)" opacity="0.96"/>
+<g opacity="0.92">
+<use xlink:href="#bough" transform="translate(194.0 77.0) rotate(-4.0) scale(0.216 0.285)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 77.0) scale(-0.216 0.285) rotate(-4.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 77.0) rotate(-14.0) scale(0.238 0.241)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 77.0) scale(-0.238 0.241) rotate(-14.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 77.0) rotate(-24.0) scale(0.259 0.197)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 77.0) scale(-0.259 0.197) rotate(-24.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 104.8) rotate(-3.9) scale(0.326 0.329)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 104.8) scale(-0.326 0.329) rotate(-3.9)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 104.8) rotate(-13.6) scale(0.358 0.278)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 104.8) scale(-0.358 0.278) rotate(-13.6)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 104.8) rotate(-23.2) scale(0.391 0.227)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 104.8) scale(-0.391 0.227) rotate(-23.2)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 132.6) rotate(-3.7) scale(0.435 0.374)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 132.6) scale(-0.435 0.374) rotate(-3.7)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 132.6) rotate(-11.2) scale(0.470 0.327)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 132.6) scale(-0.470 0.327) rotate(-11.2)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 132.6) rotate(-18.7) scale(0.505 0.281)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 132.6) scale(-0.505 0.281) rotate(-18.7)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 160.5) rotate(-3.6) scale(0.545 0.418)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 160.5) scale(-0.545 0.418) rotate(-3.6)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 160.5) rotate(-10.9) scale(0.589 0.366)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 160.5) scale(-0.589 0.366) rotate(-10.9)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 160.5) rotate(-18.1) scale(0.632 0.314)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 160.5) scale(-0.632 0.314) rotate(-18.1)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 188.3) rotate(-3.5) scale(0.655 0.462)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 188.3) scale(-0.655 0.462) rotate(-3.5)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 188.3) rotate(-10.5) scale(0.707 0.405)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 188.3) scale(-0.707 0.405) rotate(-10.5)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 188.3) rotate(-17.5) scale(0.759 0.348)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 188.3) scale(-0.759 0.348) rotate(-17.5)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 216.1) rotate(-3.4) scale(0.764 0.507)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 216.1) scale(-0.764 0.507) rotate(-3.4)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 216.1) rotate(-9.0) scale(0.815 0.454)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 216.1) scale(-0.815 0.454) rotate(-9.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 216.1) rotate(-14.6) scale(0.866 0.402)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 216.1) scale(-0.866 0.402) rotate(-14.6)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 216.1) rotate(-20.2) scale(0.917 0.350)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 216.1) scale(-0.917 0.350) rotate(-20.2)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 243.9) rotate(-3.2) scale(0.874 0.551)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 243.9) scale(-0.874 0.551) rotate(-3.2)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 243.9) rotate(-8.6) scale(0.932 0.494)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 243.9) scale(-0.932 0.494) rotate(-8.6)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 243.9) rotate(-14.0) scale(0.990 0.437)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 243.9) scale(-0.990 0.437) rotate(-14.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 243.9) rotate(-19.4) scale(1.049 0.380)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 243.9) scale(-1.049 0.380) rotate(-19.4)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 271.7) rotate(-3.1) scale(0.983 0.595)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 271.7) scale(-0.983 0.595) rotate(-3.1)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 271.7) rotate(-7.6) scale(1.040 0.543)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 271.7) scale(-1.040 0.543) rotate(-7.6)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 271.7) rotate(-12.0) scale(1.096 0.490)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 271.7) scale(-1.096 0.490) rotate(-12.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 271.7) rotate(-16.4) scale(1.152 0.437)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 271.7) scale(-1.152 0.437) rotate(-16.4)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 299.5) rotate(-3.0) scale(1.093 0.640)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 299.5) scale(-1.093 0.640) rotate(-3.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 299.5) rotate(-7.2) scale(1.156 0.583)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 299.5) scale(-1.156 0.583) rotate(-7.2)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 299.5) rotate(-11.5) scale(1.218 0.527)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 299.5) scale(-1.218 0.527) rotate(-11.5)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 299.5) rotate(-15.8) scale(1.280 0.470)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 299.5) scale(-1.280 0.470) rotate(-15.8)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 327.4) rotate(-2.9) scale(1.203 0.684)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 327.4) scale(-1.203 0.684) rotate(-2.9)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 327.4) rotate(-6.9) scale(1.271 0.624)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 327.4) scale(-1.271 0.624) rotate(-6.9)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 327.4) rotate(-11.0) scale(1.340 0.563)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 327.4) scale(-1.340 0.563) rotate(-11.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 327.4) rotate(-15.1) scale(1.409 0.503)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 327.4) scale(-1.409 0.503) rotate(-15.1)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 355.2) rotate(-2.7) scale(1.312 0.729)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 355.2) scale(-1.312 0.729) rotate(-2.7)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 355.2) rotate(-6.1) scale(1.378 0.672)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 355.2) scale(-1.378 0.672) rotate(-6.1)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 355.2) rotate(-9.5) scale(1.444 0.616)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 355.2) scale(-1.444 0.616) rotate(-9.5)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 355.2) rotate(-13.0) scale(1.509 0.559)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 355.2) scale(-1.509 0.559) rotate(-13.0)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 355.2) rotate(-16.4) scale(1.575 0.503)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 355.2) scale(-1.575 0.503) rotate(-16.4)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 383.0) rotate(-2.6) scale(1.422 0.773)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 383.0) scale(-1.422 0.773) rotate(-2.6)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 383.0) rotate(-5.9) scale(1.493 0.713)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 383.0) scale(-1.493 0.713) rotate(-5.9)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 383.0) rotate(-9.1) scale(1.564 0.653)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 383.0) scale(-1.564 0.653) rotate(-9.1)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 383.0) rotate(-12.3) scale(1.635 0.593)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 383.0) scale(-1.635 0.593) rotate(-12.3)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(194.0 383.0) rotate(-15.6) scale(1.706 0.534)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(186.0 383.0) scale(-1.706 0.534) rotate(-15.6)" opacity="0.95"/>
+</g>
+<g opacity="1">
+<use xlink:href="#bough" transform="translate(194.0 74.0) rotate(-9.0) scale(0.227 0.263)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 74.0) scale(-0.227 0.263) rotate(-9.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 74.0) rotate(-19.0) scale(0.248 0.219)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 74.0) scale(-0.248 0.219) rotate(-19.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 101.8) rotate(-8.7) scale(0.342 0.304)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 101.8) scale(-0.342 0.304) rotate(-8.7)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 101.8) rotate(-18.4) scale(0.374 0.253)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 101.8) scale(-0.374 0.253) rotate(-18.4)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 129.6) rotate(-7.5) scale(0.453 0.350)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 129.6) scale(-0.453 0.350) rotate(-7.5)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 129.6) rotate(-15.0) scale(0.488 0.304)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 129.6) scale(-0.488 0.304) rotate(-15.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 129.6) rotate(-22.5) scale(0.522 0.258)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 129.6) scale(-0.522 0.258) rotate(-22.5)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 157.5) rotate(-7.2) scale(0.567 0.392)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 157.5) scale(-0.567 0.392) rotate(-7.2)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 157.5) rotate(-14.5) scale(0.610 0.340)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 157.5) scale(-0.610 0.340) rotate(-14.5)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 157.5) rotate(-21.7) scale(0.654 0.288)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 157.5) scale(-0.654 0.288) rotate(-21.7)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 185.3) rotate(-7.0) scale(0.681 0.434)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 185.3) scale(-0.681 0.434) rotate(-7.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 185.3) rotate(-14.0) scale(0.733 0.376)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 185.3) scale(-0.733 0.376) rotate(-14.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 185.3) rotate(-20.9) scale(0.785 0.319)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 185.3) scale(-0.785 0.319) rotate(-20.9)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 213.1) rotate(-6.2) scale(0.790 0.480)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 213.1) scale(-0.790 0.480) rotate(-6.2)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 213.1) rotate(-11.8) scale(0.841 0.428)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 213.1) scale(-0.841 0.428) rotate(-11.8)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 213.1) rotate(-17.4) scale(0.892 0.376)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 213.1) scale(-0.892 0.376) rotate(-17.4)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 240.9) rotate(-5.9) scale(0.903 0.523)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 240.9) scale(-0.903 0.523) rotate(-5.9)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 240.9) rotate(-11.3) scale(0.961 0.466)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 240.9) scale(-0.961 0.466) rotate(-11.3)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 240.9) rotate(-16.7) scale(1.019 0.409)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 240.9) scale(-1.019 0.409) rotate(-16.7)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 268.7) rotate(-5.3) scale(1.012 0.569)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 268.7) scale(-1.012 0.569) rotate(-5.3)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 268.7) rotate(-9.8) scale(1.068 0.516)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 268.7) scale(-1.068 0.516) rotate(-9.8)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 268.7) rotate(-14.2) scale(1.124 0.464)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 268.7) scale(-1.124 0.464) rotate(-14.2)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 268.7) rotate(-18.7) scale(1.180 0.411)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 268.7) scale(-1.180 0.411) rotate(-18.7)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 296.5) rotate(-5.1) scale(1.124 0.611)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 296.5) scale(-1.124 0.611) rotate(-5.1)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 296.5) rotate(-9.4) scale(1.187 0.555)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 296.5) scale(-1.187 0.555) rotate(-9.4)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 296.5) rotate(-13.6) scale(1.249 0.498)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 296.5) scale(-1.249 0.498) rotate(-13.6)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 296.5) rotate(-17.9) scale(1.312 0.442)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 296.5) scale(-1.312 0.442) rotate(-17.9)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 324.4) rotate(-4.9) scale(1.237 0.654)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 324.4) scale(-1.237 0.654) rotate(-4.9)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 324.4) rotate(-9.0) scale(1.306 0.593)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 324.4) scale(-1.306 0.593) rotate(-9.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 324.4) rotate(-13.0) scale(1.375 0.533)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 324.4) scale(-1.375 0.533) rotate(-13.0)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 324.4) rotate(-17.1) scale(1.443 0.472)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 324.4) scale(-1.443 0.472) rotate(-17.1)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 352.2) rotate(-4.4) scale(1.345 0.700)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 352.2) scale(-1.345 0.700) rotate(-4.4)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 352.2) rotate(-7.8) scale(1.411 0.644)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 352.2) scale(-1.411 0.644) rotate(-7.8)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 352.2) rotate(-11.3) scale(1.476 0.588)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 352.2) scale(-1.476 0.588) rotate(-11.3)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 352.2) rotate(-14.7) scale(1.542 0.531)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 352.2) scale(-1.542 0.531) rotate(-14.7)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 380.0) rotate(-4.2) scale(1.458 0.743)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 380.0) scale(-1.458 0.743) rotate(-4.2)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 380.0) rotate(-7.5) scale(1.529 0.683)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 380.0) scale(-1.529 0.683) rotate(-7.5)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 380.0) rotate(-10.7) scale(1.600 0.623)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 380.0) scale(-1.600 0.623) rotate(-10.7)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(194.0 380.0) rotate(-14.0) scale(1.671 0.563)" opacity="0.90"/>
+<use xlink:href="#bough" transform="translate(186.0 380.0) scale(-1.671 0.563) rotate(-14.0)" opacity="0.90"/>
+</g>
+<use xlink:href="#bough" transform="translate(190 76.0) rotate(84) scale(0.143 0.126)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 76.0) rotate(118) scale(-0.109 0.109)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 76.0) rotate(56) scale(0.109 0.109)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 103.3) rotate(84) scale(0.162 0.143)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 103.3) rotate(118) scale(-0.124 0.124)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 103.3) rotate(56) scale(0.124 0.124)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 130.5) rotate(84) scale(0.181 0.160)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 130.5) rotate(118) scale(-0.139 0.139)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 130.5) rotate(56) scale(0.139 0.139)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 157.8) rotate(84) scale(0.200 0.177)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 157.8) rotate(118) scale(-0.153 0.153)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 157.8) rotate(56) scale(0.153 0.153)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 185.1) rotate(84) scale(0.219 0.194)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 185.1) rotate(118) scale(-0.168 0.168)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 185.1) rotate(56) scale(0.168 0.168)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 212.4) rotate(84) scale(0.239 0.211)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 212.4) rotate(118) scale(-0.182 0.182)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 212.4) rotate(56) scale(0.182 0.182)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 239.6) rotate(84) scale(0.258 0.227)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 239.6) rotate(118) scale(-0.197 0.197)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 239.6) rotate(56) scale(0.197 0.197)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 266.9) rotate(84) scale(0.277 0.244)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 266.9) rotate(118) scale(-0.212 0.212)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 266.9) rotate(56) scale(0.212 0.212)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 294.2) rotate(84) scale(0.296 0.261)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 294.2) rotate(118) scale(-0.226 0.226)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 294.2) rotate(56) scale(0.226 0.226)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 321.5) rotate(84) scale(0.315 0.278)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 321.5) rotate(118) scale(-0.241 0.241)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 321.5) rotate(56) scale(0.241 0.241)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 348.7) rotate(84) scale(0.334 0.295)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 348.7) rotate(118) scale(-0.256 0.256)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 348.7) rotate(56) scale(0.256 0.256)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 376.0) rotate(84) scale(0.354 0.312)" opacity="0.95"/>
+<use xlink:href="#bough" transform="translate(190 376.0) rotate(118) scale(-0.270 0.270)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 376.0) rotate(56) scale(0.270 0.270)" opacity="0.9"/>
+<use xlink:href="#bough" transform="translate(190 78) rotate(-150) scale(0.30 0.24)"/>
+<use xlink:href="#bough" transform="translate(190 78) rotate(-120) scale(0.30 0.24)"/>
+<use xlink:href="#bough" transform="translate(190 78) rotate(-90) scale(0.30 0.24)"/>
+<use xlink:href="#bough" transform="translate(190 78) rotate(-60) scale(0.30 0.24)"/>
+<use xlink:href="#bough" transform="translate(190 78) rotate(-30) scale(0.30 0.24)"/>
+<path d="M199.0 96.0 L207.0 104.8 L212.3 113.7 L212.2 122.5 L205.2 131.4 L192.1 140.2 L175.5 149.1 L159.6 157.9 L149.3 166.8 L148.2 175.6 L158.2 184.5 L178.1 193.3 L203.7 202.2 L228.9 211.0 L247.0 219.9 L252.3 228.7 L242.2 237.6 L217.7 246.4 L183.8 255.3 L148.4 264.1 L120.4 273.0 L107.8 281.8 L114.9 290.7 L141.5 299.5 L182.2 308.4 L227.7 317.2 L267.0 326.1 L289.6 334.9 L288.8 343.8 L263.3 352.6 L218.1 361.5 L163.2 370.3 L111.8 379.2 L77.0 388.0" fill="none" stroke="#e9c46a" stroke-width="1.1" stroke-opacity="0.45"/>
+<circle class="bulb" cx="199.0" cy="96.0" r="2.4" fill="#fff1b8" opacity="0.60" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="207.0" cy="104.8" r="2.4" fill="#fff1b8" opacity="0.99" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="212.3" cy="113.7" r="2.4" fill="#fff1b8" opacity="0.81" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="212.2" cy="122.5" r="2.4" fill="#fff1b8" opacity="0.32" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="205.2" cy="131.4" r="2.4" fill="#fff1b8" opacity="0.25" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="192.1" cy="140.2" r="2.4" fill="#fff1b8" opacity="0.69" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="175.5" cy="149.1" r="2.4" fill="#fff1b8" opacity="1.00" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="159.6" cy="157.9" r="2.4" fill="#fff1b8" opacity="0.73" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="149.3" cy="166.8" r="2.4" fill="#fff1b8" opacity="0.27" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="148.2" cy="175.6" r="2.4" fill="#fff1b8" opacity="0.30" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="158.2" cy="184.5" r="2.4" fill="#fff1b8" opacity="0.77" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="178.1" cy="193.3" r="2.4" fill="#fff1b8" opacity="0.99" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="203.7" cy="202.2" r="2.4" fill="#fff1b8" opacity="0.64" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="228.9" cy="211.0" r="2.4" fill="#fff1b8" opacity="0.23" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="247.0" cy="219.9" r="2.4" fill="#fff1b8" opacity="0.36" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="252.3" cy="228.7" r="2.4" fill="#fff1b8" opacity="0.84" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="242.2" cy="237.6" r="2.4" fill="#fff1b8" opacity="0.97" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="217.7" cy="246.4" r="2.4" fill="#fff1b8" opacity="0.56" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="183.8" cy="255.3" r="2.4" fill="#fff1b8" opacity="0.21" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="148.4" cy="264.1" r="2.4" fill="#fff1b8" opacity="0.43" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="120.4" cy="273.0" r="2.4" fill="#fff1b8" opacity="0.91" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="107.8" cy="281.8" r="2.4" fill="#fff1b8" opacity="0.93" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="114.9" cy="290.7" r="2.4" fill="#fff1b8" opacity="0.47" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="141.5" cy="299.5" r="2.4" fill="#fff1b8" opacity="0.20" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="182.2" cy="308.4" r="2.4" fill="#fff1b8" opacity="0.51" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="227.7" cy="317.2" r="2.4" fill="#fff1b8" opacity="0.95" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="267.0" cy="326.1" r="2.4" fill="#fff1b8" opacity="0.87" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="289.6" cy="334.9" r="2.4" fill="#fff1b8" opacity="0.39" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="288.8" cy="343.8" r="2.4" fill="#fff1b8" opacity="0.21" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="263.3" cy="352.6" r="2.4" fill="#fff1b8" opacity="0.60" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="218.1" cy="361.5" r="2.4" fill="#fff1b8" opacity="0.99" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="163.2" cy="370.3" r="2.4" fill="#fff1b8" opacity="0.81" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="111.8" cy="379.2" r="2.4" fill="#fff1b8" opacity="0.32" filter="url(#bulbGlow)"/>
+<circle class="bulb" cx="77.0" cy="388.0" r="2.4" fill="#fff1b8" opacity="0.25" filter="url(#bulbGlow)"/>
+<circle cx="190" cy="26" r="30" fill="#ffd23f" opacity="0.22" filter="url(#softGlow)"/>
+<polygon points="190.0 1.0 195.9 17.9 213.8 18.3 199.5 29.1 204.7 46.2 190.0 36.0 175.3 46.2 180.5 29.1 166.2 18.3 184.1 17.9" fill="url(#starGrad)" stroke="#c98f00" stroke-width="1.5" filter="url(#softGlow)"/>
+<g class="toy" data-i="0" tabindex="0" role="button" aria-label="красный шар">
+<circle class="halo" cx="190.0" cy="148.0" r="25.0" fill="none" stroke="#ffffff" stroke-opacity="0" stroke-width="3"/>
+<circle class="ball" cx="190.0" cy="148.0" r="17.0" fill="url(#bRed)" filter="url(#ballShadow)"/>
+<ellipse cx="184.4" cy="141.9" rx="5.1" ry="2.7" fill="#fff" opacity="0.8" transform="rotate(-24 184.4 141.9)"/>
+<ellipse cx="195.1" cy="154.1" rx="3.4" ry="1.9" fill="#fff" opacity="0.25"/>
+<rect x="186.5" y="125.0" width="7" height="6" rx="1.6" fill="#e8cf8a" stroke="#a8842f" stroke-width="0.8"/>
+<path d="M186.0 125.0 q4 -5 8 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+<path d="M188.0 130.0 l-6 7 l5 1 z" fill="#e0322c" opacity="0.9"/>
+<path d="M192.0 130.0 l6 7 l-5 1 z" fill="#e0322c" opacity="0.75"/>
+</g>
+<g class="toy" data-i="1" tabindex="0" role="button" aria-label="золотой шар">
+<circle class="halo" cx="141.0" cy="212.0" r="24.0" fill="none" stroke="#ffffff" stroke-opacity="0" stroke-width="3"/>
+<circle class="ball" cx="141.0" cy="212.0" r="16.0" fill="url(#bGold)" filter="url(#ballShadow)"/>
+<ellipse cx="135.7" cy="206.2" rx="4.8" ry="2.6" fill="#fff" opacity="0.8" transform="rotate(-24 135.7 206.2)"/>
+<ellipse cx="145.8" cy="217.8" rx="3.2" ry="1.8" fill="#fff" opacity="0.25"/>
+<rect x="137.5" y="190.0" width="7" height="6" rx="1.6" fill="#e8cf8a" stroke="#a8842f" stroke-width="0.8"/>
+<path d="M137.0 190.0 q4 -5 8 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+<path d="M139.0 195.0 l-6 7 l5 1 z" fill="#e0322c" opacity="0.9"/>
+<path d="M143.0 195.0 l6 7 l-5 1 z" fill="#e0322c" opacity="0.75"/>
+</g>
+<g class="toy" data-i="2" tabindex="0" role="button" aria-label="синий шар">
+<circle class="halo" cx="243.0" cy="220.0" r="24.0" fill="none" stroke="#ffffff" stroke-opacity="0" stroke-width="3"/>
+<circle class="ball" cx="243.0" cy="220.0" r="16.0" fill="url(#bBlue)" filter="url(#ballShadow)"/>
+<ellipse cx="237.7" cy="214.2" rx="4.8" ry="2.6" fill="#fff" opacity="0.8" transform="rotate(-24 237.7 214.2)"/>
+<ellipse cx="247.8" cy="225.8" rx="3.2" ry="1.8" fill="#fff" opacity="0.25"/>
+<rect x="239.5" y="198.0" width="7" height="6" rx="1.6" fill="#e8cf8a" stroke="#a8842f" stroke-width="0.8"/>
+<path d="M239.0 198.0 q4 -5 8 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+<path d="M241.0 203.0 l-6 7 l5 1 z" fill="#e0322c" opacity="0.9"/>
+<path d="M245.0 203.0 l6 7 l-5 1 z" fill="#e0322c" opacity="0.75"/>
+</g>
+<g class="toy" data-i="3" tabindex="0" role="button" aria-label="фиолетовый шар">
+<circle class="halo" cx="116.0" cy="294.0" r="26.0" fill="none" stroke="#ffffff" stroke-opacity="0" stroke-width="3"/>
+<circle class="ball" cx="116.0" cy="294.0" r="18.0" fill="url(#bPurple)" filter="url(#ballShadow)"/>
+<ellipse cx="110.1" cy="287.5" rx="5.4" ry="2.9" fill="#fff" opacity="0.8" transform="rotate(-24 110.1 287.5)"/>
+<ellipse cx="121.4" cy="300.5" rx="3.6" ry="2.0" fill="#fff" opacity="0.25"/>
+<rect x="112.5" y="270.0" width="7" height="6" rx="1.6" fill="#e8cf8a" stroke="#a8842f" stroke-width="0.8"/>
+<path d="M112.0 270.0 q4 -5 8 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+<path d="M114.0 275.0 l-6 7 l5 1 z" fill="#e0322c" opacity="0.9"/>
+<path d="M118.0 275.0 l6 7 l-5 1 z" fill="#e0322c" opacity="0.75"/>
+</g>
+<g class="toy" data-i="4" tabindex="0" role="button" aria-label="серебряный шар">
+<circle class="halo" cx="197.0" cy="304.0" r="25.0" fill="none" stroke="#ffffff" stroke-opacity="0" stroke-width="3"/>
+<circle class="ball" cx="197.0" cy="304.0" r="17.0" fill="url(#bSilver)" filter="url(#ballShadow)"/>
+<ellipse cx="191.4" cy="297.9" rx="5.1" ry="2.7" fill="#fff" opacity="0.8" transform="rotate(-24 191.4 297.9)"/>
+<ellipse cx="202.1" cy="310.1" rx="3.4" ry="1.9" fill="#fff" opacity="0.25"/>
+<rect x="193.5" y="281.0" width="7" height="6" rx="1.6" fill="#e8cf8a" stroke="#a8842f" stroke-width="0.8"/>
+<path d="M193.0 281.0 q4 -5 8 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+<path d="M195.0 286.0 l-6 7 l5 1 z" fill="#e0322c" opacity="0.9"/>
+<path d="M199.0 286.0 l6 7 l-5 1 z" fill="#e0322c" opacity="0.75"/>
+</g>
+<g class="toy" data-i="5" tabindex="0" role="button" aria-label="изумрудный шар">
+<circle class="halo" cx="268.0" cy="334.0" r="26.0" fill="none" stroke="#ffffff" stroke-opacity="0" stroke-width="3"/>
+<circle class="ball" cx="268.0" cy="334.0" r="18.0" fill="url(#bGreen)" filter="url(#ballShadow)"/>
+<ellipse cx="262.1" cy="327.5" rx="5.4" ry="2.9" fill="#fff" opacity="0.8" transform="rotate(-24 262.1 327.5)"/>
+<ellipse cx="273.4" cy="340.5" rx="3.6" ry="2.0" fill="#fff" opacity="0.25"/>
+<rect x="264.5" y="310.0" width="7" height="6" rx="1.6" fill="#e8cf8a" stroke="#a8842f" stroke-width="0.8"/>
+<path d="M264.0 310.0 q4 -5 8 0" fill="none" stroke="#c9a24a" stroke-width="1.6"/>
+<path d="M266.0 315.0 l-6 7 l5 1 z" fill="#e0322c" opacity="0.9"/>
+<path d="M270.0 315.0 l6 7 l-5 1 z" fill="#e0322c" opacity="0.75"/>
+</g>
+</svg>
         <div class="hint">Нажмите на игрушку — получите пожелание</div>
         <div id="wish" aria-live="polite"></div>
       </div>
@@ -174,6 +526,7 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
 </section>
 
 <section class="formsec" id="form">
+  <canvas class="form-snow" aria-hidden="true"></canvas>
   <div class="wrap split">
     <div>
       <h2>Заявка на посещение</h2>
@@ -227,7 +580,7 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
   'use strict';
   var KEY='afisha_requests';
   // Сеансы сверены с официальными афишами площадок на 19.12.2026.
-  var EVENTS=[{"id":"n1","title":"Бременские музыканты","desc":"Новогодняя сказка по мотивам известной истории о музыкантах, дружбе и приключениях. В программе — праздничная встреча с Дедом Морозом и Снегурочкой.","org":"Театр кукол «Арлекин»","day":"27","mon":"декабря 2026","wd":"воскресенье","time":"11:00","place":"Театр кукол «Арлекин», Омск","age":"6+","pk":false,"url":"https://arlekin-omsk.ru/performance/new-year/bremenskie-muzykanty","img":"https://arlekin-omsk.ru/sites/default/files/styles/1200x800/public/banner/2026-10/bremenskie-muzykanty-sayt.jpg.webp?itok=A2JzSmxn"},{"id":"n2","title":"Королева снегов","desc":"Зимняя сказочная история по мотивам произведения Ганса-Христиана Андерсена. Семейное новогоднее представление.","org":"Театр кукол «Арлекин»","day":"7","mon":"января 2027","wd":"четверг","time":"11:00","place":"Театр кукол «Арлекин», Омск","age":"6+","pk":false,"url":"https://arlekin-omsk.ru/performance/new-year/koroleva-snegov","img":"https://arlekin-omsk.ru/sites/default/files/styles/1200x800/public/banner/2026-10/koroleva-snegov_0.jpg.webp?itok=vKPzzrte"},{"id":"n3","title":"Новогодний мюзикл. Щелкунчик","desc":"Музыкально-хореографическая постановка Омского хора по мотивам сказки Гофмана «Щелкунчик и Мышиный король».","org":"Омская филармония","day":"25","mon":"декабря 2026","wd":"пятница","time":"17:00","place":"Концертный зал, ул. Ленина, 27А","age":"6+","pk":true,"url":"https://omfil.ru/projects/novogodniy-myuzikl-shchelkunchik/","img":"https://omfil.ru/upload/iblock/5cc/5opbft9oqwsilqy1e7dcjarx55gd6sbz/elki-dlya-shapki.jpg"},{"id":"n4","title":"Летучий корабль","desc":"Детский мюзикл по мотивам любимой сказки. Музыка Максима Дунаевского, продолжительность — около часа.","org":"Омский музыкальный театр","day":"30","mon":"декабря 2026","wd":"среда","time":"11:00","place":"Основная сцена, ул. 10 лет Октября, 2","age":"0+","pk":false,"url":"https://www.muzteatr-omsk.ru/playbill/","img":"https://www.muzteatr-omsk.ru/wp-content/uploads/2026/09/letuchiy_osnovnaya_sayt.jpg"},{"id":"n5","title":"Чародеи","desc":"Новогоднее театрализованное представление по мотивам одноимённого фильма с песнями и праздничными сценами.","org":"Омский музыкальный театр","day":"31","mon":"декабря 2026","wd":"четверг","time":"14:30","place":"Основная сцена, ул. 10 лет Октября, 2","age":"12+","pk":false,"url":"https://www.muzteatr-omsk.ru/playbill/","img":"https://www.muzteatr-omsk.ru/wp-content/uploads/2026/09/charodei1980h1020-1.jpg"},{"id":"n6","title":"Королевство кривых зеркал","desc":"Музыкальная сказка по повести Виталия Губарева о девочке Оле, которая попадает в волшебный мир и встречается со своим отражением.","org":"Омский ТЮЗ","day":"27","mon":"декабря 2026","wd":"воскресенье","time":"10:30","place":"Основная сцена Омского ТЮЗа, Омск","age":"6+","pk":false,"url":"https://tuzomsk.ru/repertuar/","img":"https://tuzomsk.ru/wp-content/uploads/korolevstwo-krivix-zerkal-afisha.jpg"}];
+  var EVENTS=[{"id":"n1","title":"Бременские музыканты","desc":"Новогодняя сказка по мотивам известной истории о музыкантах, дружбе и приключениях. В программе — праздничная встреча с Дедом Морозом и Снегурочкой.","org":"Театр кукол «Арлекин»","day":"27","mon":"декабря 2026","wd":"воскресенье","time":"11:00","place":"Театр кукол «Арлекин», Омск","age":"6+","pk":false,"url":"https://arlekin-omsk.ru/performance/new-year/bremenskie-muzykanty","img":"https://arlekin-omsk.ru/sites/default/files/styles/1200x800/public/banner/2026-10/bremenskie-muzykanty-sayt.jpg.webp?itok=A2JzSmxn"},{"id":"n2","title":"Королева снегов","desc":"Зимняя сказочная история по мотивам произведения Ганса-Христиана Андерсена. Семейное новогоднее представление.","org":"Театр кукол «Арлекин»","day":"7","mon":"января 2027","wd":"четверг","time":"11:00","place":"Театр кукол «Арлекин», Омск","age":"6+","pk":false,"url":"https://arlekin-omsk.ru/performance/new-year/koroleva-snegov","img":"https://arlekin-omsk.ru/sites/default/files/styles/1200x800/public/banner/2026-10/koroleva-snegov_0.jpg.webp?itok=vKPzzrte"},{"id":"n3","title":"Новогодний мюзикл. Щелкунчик","desc":"Музыкально-хореографическая постановка Омского хора по мотивам сказки Гофмана «Щелкунчик и Мышиный король».","org":"Омская филармония","day":"25","mon":"декабря 2026","wd":"пятница","time":"17:00","place":"Концертный зал, ул. Ленина, 27А","age":"6+","pk":true,"url":"https://omfil.ru/projects/novogodniy-myuzikl-shchelkunchik/","img":"https://omfil.ru/upload/iblock/5cc/5opbft9oqwsilqy1e7dcjarx55gd6sbz/elki-dlya-shapki.jpg"},{"id":"n4","title":"Летучий корабль","desc":"Детский мюзикл по мотивам любимой сказки. Музыка Максима Дунаевского, продолжительность — около часа.","org":"Омский музыкальный театр","day":"30","mon":"декабря 2026","wd":"среда","time":"11:00","place":"Основная сцена, ул. 10 лет Октября, 2","age":"0+","pk":false,"url":"https://www.muzteatr-omsk.ru/repertoires/letuchij-korabl/","img":"https://www.muzteatr-omsk.ru/wp-content/uploads/2026/09/letuchiy_osnovnaya_sayt.jpg"},{"id":"n5","title":"Чародеи","desc":"Новогоднее театрализованное представление по мотивам одноимённого фильма с песнями и праздничными сценами.","org":"Омский музыкальный театр","day":"31","mon":"декабря 2026","wd":"четверг","time":"14:30","place":"Основная сцена, ул. 10 лет Октября, 2","age":"12+","pk":false,"url":"https://www.muzteatr-omsk.ru/repertoires/charodei/","img":"https://www.muzteatr-omsk.ru/wp-content/uploads/2026/09/charodei1980h1020-1.jpg"},{"id":"n6","title":"Королевство кривых зеркал","desc":"Музыкальная сказка по повести Виталия Губарева о девочке Оле, которая попадает в волшебный мир и встречается со своим отражением.","org":"Омский ТЮЗ","day":"27","mon":"декабря 2026","wd":"воскресенье","time":"10:30","place":"Основная сцена Омского ТЮЗа, Омск","age":"6+","pk":false,"url":"https://tuzomsk.ru/performances/korolevstvo-krivyh-zerkal/","img":"https://tuzomsk.ru/wp-content/uploads/korolevstwo-krivix-zerkal-afisha.jpg"}];
   var WISHES=['Пусть в новом году сбудутся все задуманные планы!','Желаем тёплых встреч и ярких спектаклей!','Пусть в доме будет много света и радости!','Здоровья, удачи и хорошего настроения!','Пусть каждый день будет как премьера!','Мира, уюта и новых открытий!'];
 
   function $(id){return document.getElementById(id)}
@@ -266,9 +619,7 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
     var row=el('div','row');
     var pick=el('button','btn','Оставить заявку');pick.type='button';
     pick.addEventListener('click',function(){sel.value=ev.id;clearErr('event');$('form').scrollIntoView({behavior:'smooth'});$('name').focus({preventScroll:true})});
-    var site=el('a','site','Официальный сайт площадки');
-    site.href=ev.url;site.target='_blank';site.rel='noopener noreferrer';
-    row.appendChild(pick);row.appendChild(site);body.appendChild(row);c.appendChild(body);cards.appendChild(c);
+    row.appendChild(pick);body.appendChild(row);c.appendChild(body);cards.appendChild(c);
     var o=el('option','',ev.day+' '+ev.mon+', '+ev.time+' — '+ev.title);o.value=ev.id;sel.appendChild(o);
   });
 
@@ -338,13 +689,9 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
     t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish(t)}});
   });
 
-  // --- снег на первом экране: мягкие падающие снежинки на canvas ---
+  // --- снег: одинаковые снежинки на первом экране и в блоке заявки ---
   (function(){
-    var hero=$('top'),cv=hero&&hero.querySelector('.hero-snow');
-    if(!cv||!cv.getContext)return;
-    var ctx=cv.getContext('2d');
     var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
-    var W=0,H=0,DPR=1,flakes=[],raf=0,last=0,onScreen=true;
     var TIERS=[
       {rmin:1.0,rmax:1.7,amin:.42,amax:.62,vmin:14,vmax:28,smin:5,smax:12,per:4600},
       {rmin:1.6,rmax:2.4,amin:.62,amax:.82,vmin:30,vmax:54,smin:8,smax:18,per:9500},
@@ -361,82 +708,92 @@ footer b{font:400 26px var(--script);color:var(--gold);display:block;margin-bott
       g.addColorStop(1,'rgba(255,255,255,0)');
       c.fillStyle=g;c.beginPath();c.arc(24,24,24,0,Math.PI*2);c.fill();
     })();
-    function spawn(tier,top){
-      var T=TIERS[tier];
-      return {tier:tier,x:Math.random()*W,y:top?rnd(-H*.25,-4):Math.random()*H,r:rnd(T.rmin,T.rmax),v:rnd(T.vmin,T.vmax),a:rnd(T.amin,T.amax),sw:rnd(T.smin,T.smax),ss:rnd(.35,.9),ph:Math.random()*Math.PI*2,tw:rnd(.6,1.8),tp:Math.random()*Math.PI*2};
-    }
-    function build(){
-      flakes=[];
-      var area=W*H;
-      for(var t=0;t<TIERS.length;t++){
-        var cnt=Math.min(420,Math.round(area/TIERS[t].per));
-        for(var i=0;i<cnt;i++)flakes.push(spawn(t,false));
+
+    function createSnow(cv,host){
+      if(!cv||!cv.getContext||!host)return null;
+      var ctx=cv.getContext('2d');
+      var W=0,H=0,DPR=1,flakes=[],raf=0,last=0,onScreen=true,rt=0;
+
+      function spawn(tier,top){
+        var T=TIERS[tier];
+        return {tier:tier,x:Math.random()*W,y:top?rnd(-H*.25,-4):Math.random()*H,r:rnd(T.rmin,T.rmax),v:rnd(T.vmin,T.vmax),a:rnd(T.amin,T.amax),sw:rnd(T.smin,T.smax),ss:rnd(.35,.9),ph:Math.random()*Math.PI*2,tw:rnd(.6,1.8),tp:Math.random()*Math.PI*2};
       }
-    }
-    function draw(dt,now){
-      ctx.clearRect(0,0,W,H);
-      var time=now/1000;
-      for(var i=0;i<flakes.length;i++){
-        var f=flakes[i];
-        if(dt>0){
-          f.y+=f.v*dt;
-          if(f.y-f.r*3>H){var nf=spawn(f.tier,true);for(var k in nf)f[k]=nf[k];}
+      function build(){
+        flakes=[];
+        var area=W*H;
+        for(var t=0;t<TIERS.length;t++){
+          var cnt=Math.min(420,Math.round(area/TIERS[t].per));
+          for(var i=0;i<cnt;i++)flakes.push(spawn(t,false));
         }
-        var x=f.x+Math.sin(time*f.ss+f.ph)*f.sw+Math.sin(time*.31+f.ph*.7)*f.sw*.35;
-        x=((x%(W+60))+W+60)%(W+60)-30;
-        var a=f.a*(.78+.22*Math.sin(time*f.tw+f.tp));
-        var d=f.r*4.6;
-        ctx.globalAlpha=a;
-        ctx.drawImage(sprite,x-d/2,f.y-d/2,d,d);
       }
-      ctx.globalAlpha=1;
+      function draw(dt,now){
+        ctx.clearRect(0,0,W,H);
+        var time=now/1000;
+        for(var i=0;i<flakes.length;i++){
+          var f=flakes[i];
+          if(dt>0){
+            f.y+=f.v*dt;                                  // снег всегда падает вниз
+            if(f.y-f.r*3>H){var nf=spawn(f.tier,true);for(var k in nf)f[k]=nf[k];}
+          }
+          var x=f.x+Math.sin(time*f.ss+f.ph)*f.sw+Math.sin(time*.31+f.ph*.7)*f.sw*.35;
+          x=((x%(W+60))+W+60)%(W+60)-30;
+          var a=f.a*(.78+.22*Math.sin(time*f.tw+f.tp));
+          var d=f.r*4.6;
+          ctx.globalAlpha=a;
+          ctx.drawImage(sprite,x-d/2,f.y-d/2,d,d);
+        }
+        ctx.globalAlpha=1;
+      }
+      function resize(){
+        var rect=host.getBoundingClientRect();
+        var nw=Math.max(1,Math.round(rect.width));
+        var nh=Math.max(1,Math.round(rect.height));
+        var ndpr=Math.min(window.devicePixelRatio||1,2.5);
+        var pw=Math.round(nw*ndpr), ph=Math.round(nh*ndpr);
+        if(cv.width===pw&&cv.height===ph&&nw===W&&nh===H&&ndpr===DPR)return;
+        W=nw;H=nh;DPR=ndpr;
+        if(cv.width!==pw)cv.width=pw;
+        if(cv.height!==ph)cv.height=ph;
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+        if(!flakes.length)build();
+        draw(0,performance.now());
+      }
+      function tick(now){
+        raf=0;
+        if(reduce.matches||!onScreen||document.hidden)return;
+        var dt=last?Math.min(.05,(now-last)/1000):.016;
+        last=now;
+        draw(dt,now);
+        raf=requestAnimationFrame(tick);
+      }
+      function start(){
+        if(raf||reduce.matches||!onScreen||document.hidden)return;
+        last=0;raf=requestAnimationFrame(tick);
+      }
+      function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+      function queueResize(){clearTimeout(rt);rt=setTimeout(resize,120)}
+
+      resize();
+      window.addEventListener('resize',queueResize);
+      window.addEventListener('orientationchange',queueResize);
+      if(window.ResizeObserver){
+        new ResizeObserver(queueResize).observe(host);
+      }else if(document.fonts&&document.fonts.ready){
+        document.fonts.ready.then(queueResize);
+      }
+      document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
+      if(window.IntersectionObserver){
+        new IntersectionObserver(function(es){
+          onScreen=es[0].isIntersecting;
+          if(onScreen)start();else stop();
+        },{threshold:0.01}).observe(host);
+      }
+      if(reduce.addEventListener)reduce.addEventListener('change',function(){stop();last=0;draw(0,performance.now());start()});
+      start();
     }
-    function resize(){
-      var rect=hero.getBoundingClientRect();
-      var nw=Math.max(1,Math.round(rect.width));
-      var nh=Math.max(1,Math.round(rect.height));
-      var ndpr=Math.min(window.devicePixelRatio||1,2.5);
-      var pw=Math.round(nw*ndpr), ph=Math.round(nh*ndpr);
-      if(cv.width===pw&&cv.height===ph&&nw===W&&nh===H&&ndpr===DPR)return;
-      W=nw;H=nh;DPR=ndpr;
-      if(cv.width!==pw)cv.width=pw;
-      if(cv.height!==ph)cv.height=ph;
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-      if(!flakes.length)build();
-      draw(0,performance.now());
-    }
-    function tick(now){
-      raf=0;
-      if(reduce.matches||!onScreen||document.hidden)return;
-      var dt=last?Math.min(.05,(now-last)/1000):.016;
-      last=now;
-      draw(dt,now);
-      raf=requestAnimationFrame(tick);
-    }
-    function start(){
-      if(raf||reduce.matches||!onScreen||document.hidden)return;
-      last=0;raf=requestAnimationFrame(tick);
-    }
-    function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
-    resize();
-    var rt=0;
-    function queueResize(){clearTimeout(rt);rt=setTimeout(resize,120)}
-    window.addEventListener('resize',queueResize);
-    window.addEventListener('orientationchange',queueResize);
-    if(window.ResizeObserver){
-      new ResizeObserver(queueResize).observe(hero);
-    }else if(document.fonts&&document.fonts.ready){
-      document.fonts.ready.then(queueResize);
-    }
-    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
-    if(window.IntersectionObserver){
-      new IntersectionObserver(function(es){
-        onScreen=es[0].isIntersecting;
-        if(onScreen)start();else stop();
-      },{threshold:0.01}).observe(hero);
-    }
-    if(reduce.addEventListener)reduce.addEventListener('change',function(){stop();last=0;draw(0,performance.now());start()});
-    start();
+
+    createSnow(document.querySelector('.hero-snow'), $('top'));
+    createSnow(document.querySelector('.form-snow'), $('form'));
   })();
 })();
 </script>
